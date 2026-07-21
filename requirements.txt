@@ -1,0 +1,13 @@
+uvicorn
+fastapi
+pydantic
+langchain
+sqlalchemy
+pymysql
+langchain 
+langchain-google-genai 
+google-generativeai
+langchain-community
+chromadb
+langchain-chroma
+ pypdf
