@@ -28,7 +28,7 @@ def upload_pdf(file: UploadFile = File(...)):
 
         # Tag each chunk with the original filename
         for page in pages:
-            page.metadata["source"] = file.filename
+            page.metadata["source"] = "pdf"
 
         chunks = text_splitter.split_documents(pages)
 

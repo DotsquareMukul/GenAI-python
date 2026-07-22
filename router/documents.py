@@ -5,6 +5,8 @@ from schemas.document import DocumentRequest,QueryRequest
 from services.vector_service import vector_db,text_splitter
 from services.geminiClient import ask_llm
 
+from schemas.document import DocumentMetadataResponse
+
 router = APIRouter(
     prefix="/documents",
     tags=["Documents"]
@@ -64,7 +66,7 @@ def query_documents(request: QueryRequest):
             }
 
         context = "\n\n".join(doc.page_content for doc in similar_docs)
-
+        print(context) 
         prompt = f"""Answer the question using only the context below.
 If the context doesn't contain the answer, say you don't know.
 
@@ -83,3 +85,38 @@ Answer:"""
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Query failed: {e}")
+    
+
+@router.get("/metadata")
+def get_document_metadata():
+    results = vector_db.get(include=["metadatas"])
+    print(results)
+    unique = {}
+    for meta in results["metadatas"]:
+        key =  meta.get("source")
+        unique[key] = meta
+
+
+@router.get("/metadata")
+def get_document_metadata():
+    try:
+        results = vector_db.get(include=["metadatas"])
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to fetch metadata: {e}")
+
+    unique: dict[str, dict] = {}
+    for meta in results.get("metadatas", []):
+        if not meta:  # skips both None and empty dict {}
+            continue
+        source = meta.get("source")
+        if not source:
+            continue
+        unique[source] = meta
+
+    sorted_metadata = sorted(unique.values(), key=lambda m: m["source"].lower())
+
+    return {
+        "success": True,
+        "count": len(sorted_metadata),
+        "metadata": sorted_metadata,
+    }

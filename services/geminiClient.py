@@ -10,6 +10,10 @@ llm = ChatGoogleGenerativeAI(
     temperature=0.7,
 )
 def ask_llm(prompt: str) -> str:
-    response = llm.invoke(prompt)
-    return response.text
+    try:
+        response = llm.invoke(prompt)
+        return response.text
+    except Exception as exc:
+        print(f"LLM call failed: {exc}")
+        return "Sorry, I couldn't process that request."
    

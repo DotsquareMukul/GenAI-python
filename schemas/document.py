@@ -12,5 +12,14 @@ class QueryRequest(BaseModel):
     
 
     
+class DocumentMetadataItem(BaseModel):
+    source: str
+    type: str | None = None
+    video_id: str | None = None
 
+
+class DocumentMetadataResponse(BaseModel):
+    success: bool
+    count: int
+    metadata: list[DocumentMetadataItem]
    
