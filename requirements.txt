@@ -1,7 +1,7 @@
 uvicorn
 fastapi
 pydantic
-langchain
+pydantic[email]
 sqlalchemy
 pymysql
 langchain 
@@ -10,4 +10,5 @@ google-generativeai
 langchain-community
 chromadb
 langchain-chroma
- pypdf
+pypdf
+youtube-transcript-api 
