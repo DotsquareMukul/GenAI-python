@@ -87,14 +87,14 @@ Answer:"""
         raise HTTPException(status_code=500, detail=f"Query failed: {e}")
     
 
-@router.get("/metadata")
-def get_document_metadata():
-    results = vector_db.get(include=["metadatas"])
-    print(results)
-    unique = {}
-    for meta in results["metadatas"]:
-        key =  meta.get("source")
-        unique[key] = meta
+# @router.get("/metadata")
+# def get_document_metadata():
+#     results = vector_db.get(include=["metadatas"])
+#     print(results)
+#     unique = {}
+#     for meta in results["metadatas"]:
+#         key =  meta.get("source")
+#         unique[key] = meta
 
 
 @router.get("/metadata")
