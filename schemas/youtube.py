@@ -6,6 +6,6 @@ class TranscriptRequest(BaseModel):
 
 
 class TranscriptResponse(BaseModel):
-    video_id: str
+    video_name: str
     message: str
     documnet_store:int
