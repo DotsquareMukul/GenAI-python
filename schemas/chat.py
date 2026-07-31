@@ -10,3 +10,5 @@ class ChatMessage(BaseModel):
     history: list[ChatTurn] = []
     file_id: Optional[str] = None       # comes from /chat/upload-pdf response
     mime_type: Optional[str] = "application/pdf"
+
+    
